@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Expense Tracker | Master Your Finances</title>
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #f4f7f6;
+            --text-gray: #7f8c8d;
+            --white: #ffffff;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- NAVBAR --- */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: var(--dark); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary) !important; padding: 8px 20px; border-radius: 6px; }
+        .btn-outline:hover { background: var(--primary); color: var(--white) !important; }
+        .btn-filled { background: var(--primary); color: var(--white) !important; padding: 10px 24px; border-radius: 6px; box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3); }
+        .btn-filled:hover { background: var(--primary-dark); }
+
+        /* --- HERO SECTION --- */
+        .hero { display: flex; align-items: center; justify-content: space-between; min-height: 100vh; padding: 120px 5% 50px; background: linear-gradient(135deg, #ffffff 0%, #f4f7f6 100%); }
+        .hero-content { max-width: 600px; }
+        .hero-content h1 { font-size: 48px; line-height: 1.2; margin-bottom: 20px; color: var(--dark); }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p { font-size: 18px; color: var(--text-gray); margin-bottom: 30px; line-height: 1.6; }
+        .hero-image { flex: 1; display: flex; justify-content: center; }
+        .hero-image img { width: 100%; max-width: 500px; border-radius: 12px; box-shadow: var(--box-shadow); animation: float 6s ease-in-out infinite; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features { padding: 80px 5%; text-align: center; background: var(--white); }
+        .features h2 { font-size: 36px; margin-bottom: 10px; }
+        .features > p { color: var(--text-gray); margin-bottom: 50px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature-card { padding: 40px 20px; background: var(--light); border-radius: 12px; transition: transform 0.3s; border: 1px solid #eaeaea; }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: var(--box-shadow); }
+        .feature-icon { font-size: 40px; margin-bottom: 20px; }
+        .feature-card h3 { margin-bottom: 15px; color: var(--dark); }
+        .feature-card p { color: var(--text-gray); font-size: 15px; line-height: 1.5; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: var(--white); text-align: center; padding: 30px 20px; }
+        footer p { opacity: 0.7; font-size: 14px; }
+
+        /* --- ANIMATION CLASSES (Triggered by JS) --- */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 100px; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-image { margin-top: 40px; }
+            .nav-links { display: none; /* Hide standard links on mobile for simplicity */ }
+            .nav-links.mobile-cta { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <span>📊</span> ExpenseAnalytics
+        </div>
+        <div class="nav-links mobile-cta">
+            <a href="login.php" class="btn-outline">Login</a>
+            <a href="login.php" class="btn-filled">Get Started Free</a>
+        </div>
+    </nav>
+
+    <section class="hero reveal">
+        <div class="hero-content">
+            <h1>Take Control of Your <span>Financial Future</span></h1>
+            <p>Stop wondering where your money went. Our advanced analytics engine helps you track expenses, manage budgets, and achieve your savings goals all in one place.</p>
+            <a href="login.php" class="btn-filled" style="display: inline-block; font-size: 18px; padding: 15px 30px;">Start Tracking Now</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Dashboard Preview">
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="reveal">Everything You Need to Succeed</h2>
+        <p class="reveal">Enterprise-grade tools scaled down for personal finance.</p>
+        
+        <div class="feature-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">💸</div>
+                <h3>Smart Tracking</h3>
+                <p>Log your daily expenses and income in seconds. Upload receipts and assign custom categories to keep your ledger perfectly organized.</p>
+            </div>
+            
+            <div class="feature-card reveal">
+                <div class="feature-icon">📈</div>
+                <h3>Deep Analytics</h3>
+                <p>Visualize your spending habits with beautiful interactive charts. Uncover trends and identify exactly where you can save more money.</p>
+            </div>
+            
+            <div class="feature-card reveal">
+                <div class="feature-icon">🛡️</div>
+                <h3>Proactive Budgets</h3>
+                <p>Set strict limits on your spending categories. Our intelligent system will alert you before you accidentally exceed your monthly budget.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🎯</div>
+                <h3>Goal Setting</h3>
+                <p>Planning a vacation or building an emergency fund? Set targets and track your progress with our dedicated savings milestone tracker.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Analytics Expense Tracker. Built for smarter finance.</p>
+    </footer>
+
+    <script>
+        // Smooth Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Select all elements with the 'reveal' class
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisibleThreshold = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    
+                    // If the element is within the viewport, add the 'active' class
+                    if (elementTop < windowHeight - elementVisibleThreshold) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            // Trigger once on load to reveal elements already in view (like the hero)
+            revealOnScroll();
+
+            // Listen for scroll events to reveal elements further down the page
+            window.addEventListener('scroll', revealOnScroll);
+        });
+    </script>
+</body>
+</html>
